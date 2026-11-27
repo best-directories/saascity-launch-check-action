@@ -1,0 +1,27 @@
+{
+  "name": "saascity-launch-check-action",
+  "version": "1.0.0",
+  "description": "GitHub Action to audit any SaaS homepage for launch readiness via SaaSCity's keyless MCP server or local static HTML checks.",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "node --test test/audit.test.js"
+  },
+  "keywords": [
+    "github-action",
+    "saas",
+    "launch-readiness",
+    "seo",
+    "open-graph",
+    "mcp",
+    "saascity"
+  ],
+  "homepage": "https://saascity.io/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/best-directories/saascity-launch-check-action.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

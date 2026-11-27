@@ -1,0 +1,52 @@
+name: 'SaaSCity Launch Readiness Check'
+author: 'SaaSCity'
+description: 'Audit any SaaS homepage for launch readiness (SEO meta tags, Open Graph, robots.txt, sitemap, JSON-LD, response time) via SaaSCity keyless MCP or local HTML check.'
+
+branding:
+  icon: 'check-circle'
+  color: 'blue'
+
+inputs:
+  url:
+    description: 'Homepage URL to audit (e.g. https://example.com)'
+    required: true
+  min-score:
+    description: 'Minimum readiness score (0-100) required to pass'
+    required: false
+    default: '70'
+  fail-on-error:
+    description: 'Fail the workflow step when score < min-score or a critical check fails'
+    required: false
+    default: 'false'
+  mode:
+    description: 'Audit mode: auto (SaaSCity keyless MCP with local static HTML fallback), mcp (MCP only), or local (local static HTML check only)'
+    required: false
+    default: 'auto'
+  mcp-endpoint:
+    description: 'SaaSCity Streamable HTTP MCP endpoint'
+    required: false
+    default: 'https://saascity.io/api/mcp'
+  timeout-ms:
+    description: 'HTTP request timeout in milliseconds'
+    required: false
+    default: '15000'
+
+outputs:
+  score:
+    description: 'Launch readiness score (0-100)'
+  verdict:
+    description: 'Launch readiness verdict (ready, almost_ready, or not_ready)'
+  passed:
+    description: 'Whether the audit passed min-score with zero critical failures (true or false)'
+  checks-passed:
+    description: 'Number of passing checks'
+  checks-total:
+    description: 'Total number of checks evaluated'
+  mode-used:
+    description: 'Audit backend that produced the report (mcp or local)'
+  report-json:
+    description: 'Full JSON launch readiness report'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
